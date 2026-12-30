@@ -512,12 +512,12 @@ figcaption {
 
   Only that one event’s ball changes. Events with no extra class keep the gold ball.
 */
-.page-timeline .month > ol > li.node-shell::before {
-  --timeline-node-image: url("images/node-shell.png");
+.page-timeline .month > ol > li.node-shell1::before {
+  --timeline-node-image: url("images/SeaShell1.jpeg");
 }
 
-.page-timeline .month > ol > li.node-leaf::before {
-  --timeline-node-image: url("images/node-leaf.png");
+.page-timeline .month > ol > li.node-shell2::before {
+  --timeline-node-image: url("images/SeaShell2.jpeg");
 }
 
 .page-timeline .month > ol > li.node-turtle::before {
@@ -639,11 +639,24 @@ figcaption {
   z-index: 3;
   width: 7.5rem;
   height: auto;
+  margin: 0;
   border: 4px solid var(--pearl);
   border-radius: 10px;
   box-shadow: var(--shadow-photo);
   transform: rotate(-8deg);
   pointer-events: none;
+}
+
+/* Size variants — add next to loose-photo, e.g. class="loose-photo loose-photo--lg" */
+.page-timeline .month .loose-photo--sm { width: 4.5rem; }
+.page-timeline .month .loose-photo--lg { width: 12rem; }
+.page-timeline .month .loose-photo--xl { width: 16rem; }
+
+.page-timeline .month figure.loose-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
 }
 
 .page-timeline .month article figcaption:empty {
