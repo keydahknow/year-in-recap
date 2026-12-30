@@ -1,92 +1,174 @@
 /* =============================================================================
-   FirstSite — foundational styles (Phase 1)
+   Imani's 2026 Recap — tropical ocean / nature theme
 
-   This file is linked from every HTML page, so rules here apply site-wide.
-   Selectors match your semantic HTML (header, nav, main, etc.) — no classes yet.
+   Palette: lagoon blues, palm greens, sand, pearl, a little coral “jewelry”.
+   Body classes (.page-home / .page-timeline / .page-stats) let page-specific
+   layouts share the same background without fighting each other.
    ============================================================================= */
 
-/* -----------------------------------------------------------------------------
-   1. Root font size & CSS variables
-
-   We set a base size on `html` so that `rem` units elsewhere are predictable:
-   1rem = this font size (unless the user overrides fonts in browser settings).
-
-   WHY NOT ONLY `vw` FOR ALL TEXT?
-   - `vw` = % of viewport width. Pure `vw` text can become unreadably small on
-     narrow phones or huge on ultra-wide screens.
-   - Mobile-friendly layout needs the viewport <meta> in HTML (you already have it)
-     PLUS sensible font sizes. `rem` + `clamp()` (below) is safer than vw alone.
-
-   `clamp(min, preferred, max)` lets type grow/shrink a little with screen width
-   (uses `vw` in the middle value) but never goes below/above the min/max.
-   ----------------------------------------------------------------------------- */
 :root {
-  --color-text: #1a1a1a;
-  --color-text-muted: #444;
-  --color-bg: #f8f8f6;
-  --color-surface: #ffffff;
-  --color-accent: #0d6e6e;
-  --color-accent-hover: #095555;
-  --max-content: 45rem; /* comfortable line length for reading (~66 characters) */
-  --highlights-max: 72rem; /* wider band for home page highlight cards (desktop) */
+  --ocean-deep: #063a4c;
+  --ocean: #0a6e8a;
+  --lagoon: #1a9bb0;
+  --seafoam: #7ec8c3;
+  --foam: #e8f6f4;
+  --sand: #f6efe3;
+  --sand-deep: #e4d2b4;
+  --leaf: #2f6b3a;
+  --palm: #3f8f4a;
+  --canopy: #b7d9b0;
+  --leaf-glow: rgba(47, 107, 58, 0.28);
+  --coral: #e07a5f;
+  --pearl: #fff8f0;
+  --gold: #c9a227;
+  --ink: #12323c;
+  --muted: #3d5c66;
+
+  --color-text: var(--ink);
+  --color-text-muted: var(--muted);
+  --color-bg: var(--sand);
+  --color-surface: var(--pearl);
+  --color-accent: var(--ocean);
+  --color-accent-hover: var(--leaf);
+
+  --max-content: 45rem;
+  --highlights-max: 72rem;
+  --timeline-max: 64rem;
+
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 1.5rem;
   --space-lg: 2.5rem;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-pill: 999px;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+
+  --shadow-soft: 0 10px 28px rgba(6, 58, 76, 0.1);
+  --shadow-photo: 0 8px 18px rgba(6, 58, 76, 0.18);
+
+  /*
+    Default spine dot for EVERY event (gold ball if image is none).
+    One icon for all events: change --timeline-node-image here.
+    Different icons per event: leave this as none and use .node-* classes below.
+  */
+  --timeline-node-image: none;
+  --timeline-node-size: 1.2rem;
 }
 
 html {
-  /* Base for all `rem` sizes; respects user zoom / accessibility settings */
   font-size: 100%;
 }
 
-/* -----------------------------------------------------------------------------
-   2. Box model & page shell
-
-   `margin: 0` on body removes the browser’s default outer gap so backgrounds
-   and full-width headers align to the screen edge.
-
-   `box-sizing: border-box` on all elements: width/height include padding and
-   border, so layouts are easier to reason about (industry-standard reset).
-   ----------------------------------------------------------------------------- */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* -----------------------------------------------------------------------------
+   Page canvas — sand-to-lagoon wash + faint nature silhouettes
+   ----------------------------------------------------------------------------- */
 body {
   margin: 0;
-  font-family:Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--color-text);
-  background-color: var(--color-bg);
+  background-color: var(--sand);
+  background-image:
+    radial-gradient(ellipse 110% 65% at 50% -8%, rgba(26, 155, 176, 0.16), transparent 55%),
+    radial-gradient(ellipse 90% 60% at 8% 35%, var(--leaf-glow), transparent 58%),
+    radial-gradient(ellipse 80% 50% at 92% 18%, rgba(63, 143, 74, 0.2), transparent 52%),
+    radial-gradient(ellipse 70% 45% at 70% 88%, rgba(47, 107, 58, 0.16), transparent 50%),
+    radial-gradient(ellipse 70% 40% at 0% 80%, rgba(224, 122, 95, 0.07), transparent 45%),
+    linear-gradient(180deg, #c8e6d0 0%, var(--sand) 34%, #e3f2e6 70%, #c5e0c8 100%);
+  background-attachment: fixed;
+}
+
+/*
+  Decorative nature silhouettes — THIS is the block to edit for custom shapes.
+
+  How it works:
+  - Each comma-separated value in background-image, background-size, and
+    background-position is ONE stamp. The 1st image uses the 1st size and 1st position.
+  - background-repeat is no-repeat so they do not tile in a column on one side.
+  - Put your PNG/SVG in the images/ folder, then add a new url("images/your-file.png")
+    AND a matching size AND a matching position (same order in all three lists).
+
+  Example extra stamp (copy into the three lists below):
+    url("images/shell.png")     →  background-image
+    72px                        →  background-size
+    82% 42%                     →  background-position  (x% from left, y% from top)
+*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.16;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'><g fill='%232f6b3a'><ellipse cx='30' cy='28' rx='16' ry='11'/><circle cx='18' cy='26' r='6'/><ellipse cx='42' cy='38' rx='7' ry='3'/><ellipse cx='18' cy='38' rx='7' ry='3'/></g></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'><path d='M32 6c8 10 18 22 4 38-2-10-10-12-16-8 8-10 6-22 12-30z' fill='%232f6b3a'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 40'><path d='M0 24 Q20 8 40 24 T80 24 V40 H0Z' fill='%231a9bb0'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'><g fill='%230a6e8a'><ellipse cx='30' cy='28' rx='16' ry='11'/><circle cx='18' cy='26' r='6'/></g></svg>");
+  background-size:
+    88px,
+    70px,
+    200px,
+    76px;
+  background-position:
+    6% 14%,
+    78% 22%,
+    50% 92%,
+    88% 68%;
+  background-repeat: no-repeat;
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-content);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-sm);
+  padding-right: var(--space-sm);
 }
 
 /* -----------------------------------------------------------------------------
-   3. Typography
-
-   Fluid headings: scale slightly on wider viewports, capped so they never
-   dominate the page. Body copy stays at 1rem for stability.
+   Type
    ----------------------------------------------------------------------------- */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ocean-deep);
+  letter-spacing: -0.02em;
+}
+
 h1 {
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
-  line-height: 1.2;
+  font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+  line-height: 1.15;
   margin-top: 0;
   margin-bottom: var(--space-sm);
 }
 
 h2 {
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  line-height: 1.3;
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+  line-height: 1.25;
   margin-top: var(--space-lg);
   margin-bottom: var(--space-sm);
 }
 
 h3 {
-  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
-  line-height: 1.35;
+  font-size: clamp(1.08rem, 2.4vw, 1.35rem);
+  line-height: 1.3;
   margin-top: 0;
   margin-bottom: var(--space-xs);
 }
@@ -96,51 +178,33 @@ p {
   margin-bottom: var(--space-sm);
 }
 
-/* Dates in timeline / highlights — scan visually, separate from event titles */
 time {
   display: block;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lagoon);
   margin-bottom: var(--space-xs);
 }
 
-/* -----------------------------------------------------------------------------
-   4. Links
-
-   Distinct color + underline on hover; `:hover` only changes decoration so
-   keyboard users still see a clear default state.
-   ----------------------------------------------------------------------------- */
 a {
-  color: var(--color-accent);
+  color: var(--ocean);
+  text-underline-offset: 0.18em;
 }
 
 a:hover {
-  color: var(--color-accent-hover);
+  color: var(--leaf);
 }
 
 /* -----------------------------------------------------------------------------
-   5. Header, main, footer — shared page chrome
-
-   `max-width` + horizontal `auto` margins center the content column.
-   Header/footer share the same width as `main` so the site feels aligned.
+   Shared chrome: header, nav, footer
    ----------------------------------------------------------------------------- */
-header,
-main,
-footer {
-  max-width: var(--max-content);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--space-sm);
-  padding-right: var(--space-sm);
-}
-
 header {
   padding-top: var(--space-md);
   padding-bottom: var(--space-sm);
 }
 
-/* Top bar: logo (left) + nav links (right); sits above the page h1 */
 .header-top {
   display: flex;
   flex-wrap: wrap;
@@ -151,20 +215,27 @@ header {
 }
 
 .site-logo {
-  display: block;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
   text-decoration: none;
-  color: inherit;
+  color: var(--pearl);
+  background:
+    radial-gradient(circle at 30% 30%, #7ec8c3, var(--ocean) 55%, var(--ocean-deep));
+  box-shadow: 0 4px 12px rgba(10, 110, 138, 0.35);
 }
 
-/* Placeholder until you add a real logo <img> */
 .site-logo__placeholder {
   display: block;
-  width: 3rem;
-  height: 3rem;
-  border: 2px dashed #ccc;
-  border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.5);
+  width: 1.4rem;
+  height: 1.4rem;
+  border: none;
+  border-radius: 50% 50% 50% 0;
+  background: var(--pearl);
+  transform: rotate(-30deg);
 }
 
 .header-top nav ul {
@@ -172,10 +243,10 @@ header {
   justify-content: flex-end;
 }
 
-/* Intro paragraph under h1 — slightly softer so h1 stays the focal point */
 header > p {
   color: var(--color-text-muted);
   font-size: 1.05rem;
+  max-width: 46rem;
 }
 
 main {
@@ -186,18 +257,12 @@ main {
 footer {
   padding-top: var(--space-md);
   padding-bottom: var(--space-lg);
-  border-top: 1px solid #ddd;
+  border-top: 1px solid rgba(10, 110, 138, 0.18);
   text-align: center;
   color: var(--color-text-muted);
   font-size: 0.95rem;
 }
 
-/* -----------------------------------------------------------------------------
-   6. Navigation
-
-   Remove default list bullets; lay out links in a row on wide screens.
-   On narrow screens (see media query), they can wrap naturally.
-   ----------------------------------------------------------------------------- */
 nav ul {
   list-style: none;
   margin: 0 0 var(--space-sm);
@@ -212,19 +277,20 @@ nav li {
 }
 
 nav a {
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 248, 240, 0.55);
+  color: var(--ocean-deep);
 }
 
 nav a:hover {
-  text-decoration: underline;
+  background: var(--ocean);
+  color: var(--pearl);
+  text-decoration: none;
 }
 
-/* -----------------------------------------------------------------------------
-   7. Sections & articles (home, timeline, stats)
-
-   Space between major blocks; each event/card reads as its own unit.
-   ----------------------------------------------------------------------------- */
 main section {
   margin-bottom: var(--space-lg);
 }
@@ -233,20 +299,19 @@ article {
   margin-bottom: var(--space-md);
   padding: var(--space-sm);
   background-color: var(--color-surface);
-  border-radius: 6px;
-  border: 1px solid #e8e8e8;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(10, 110, 138, 0.12);
+  box-shadow: var(--shadow-soft);
 }
 
-/* Home: teaser links — plain text, no “card” box */
 .home-teasers article {
   padding: 0;
   margin-bottom: var(--space-sm);
   background-color: transparent;
   border: none;
-  border-radius: 0;
+  box-shadow: none;
 }
 
-/* Ordered timeline lists — room between events */
 main ol,
 main ul {
   padding-left: 1.25rem;
@@ -257,47 +322,12 @@ main li {
   margin-bottom: var(--space-sm);
 }
 
-/* -----------------------------------------------------------------------------
-   8. Stats: definition lists (question → answer)
-
-   `dt` = question, `dd` = value. Reset default indent on `dd` for a clean stack.
-   ----------------------------------------------------------------------------- */
-dl {
-  margin: 0 0 var(--space-md);
-}
-
-dt {
-  font-weight: 600;
-  margin-top: var(--space-sm);
-  margin-bottom: 0.25rem;
-}
-
-dd {
-  margin-left: 0;
-  margin-bottom: var(--space-xs);
-  font-size: 1.15rem;
-  color: var(--color-accent);
-}
-
-/* Inline sentence stats (e.g. "You passed 8 courses") */
-section > p data,
-p data {
-  font-weight: 700;
-}
-
-/* -----------------------------------------------------------------------------
-   9. Images & video
-
-   `max-width: 100%` keeps media inside the column on small screens.
-   `height: auto` preserves aspect ratio when width shrinks.
-   HTML width/height attributes are optional; CSS controls display size.
-   ----------------------------------------------------------------------------- */
 img,
 video {
   max-width: 100%;
   height: auto;
   display: block;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 figure {
@@ -305,20 +335,13 @@ figure {
 }
 
 figcaption {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--color-text-muted);
   margin-top: var(--space-xs);
 }
 
 /* -----------------------------------------------------------------------------
-   10. Home: Highlights strip (index.html only — section.highlights-strip)
-
-   On desktop, `main` is already as wide as --highlights-max (see media query below).
-   On phones/tablets: horizontal scroll row (swipe), not three squeezed columns.
-
-   Image crop: fixed aspect-ratio box + object-fit: cover trims photos to the same
-   frame without editing the files. object-position adjusts which part shows (center
-   by default; use object-position: top for faces, etc.).
+   Home highlights
    ----------------------------------------------------------------------------- */
 .highlights-strip ul {
   list-style: none;
@@ -333,10 +356,17 @@ figcaption {
 .highlights-strip article {
   margin-bottom: 0;
   height: 100%;
+  background: linear-gradient(180deg, var(--pearl) 0%, #f3fbf8 100%);
+  border-color: rgba(30, 107, 79, 0.16);
 }
 
-/* Desktop: three highlights in one row inside the wide band */
 @media (min-width: 900px) {
+  header,
+  main,
+  footer {
+    max-width: var(--highlights-max);
+  }
+
   .highlights-strip ul {
     display: flex;
     gap: var(--space-md);
@@ -345,7 +375,7 @@ figcaption {
 
   .highlights-strip li {
     flex: 1 1 0;
-    min-width: 0; /* allows flex children to shrink below content width */
+    min-width: 0;
   }
 
   .highlights-strip article p {
@@ -357,8 +387,8 @@ figcaption {
   margin: 0 0 var(--space-sm);
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 4px;
-  background-color: #e8e8e8;
+  border-radius: var(--radius-sm);
+  background-color: var(--seafoam);
 }
 
 .highlights-strip figure img {
@@ -369,7 +399,6 @@ figcaption {
   object-position: center;
 }
 
-/* Mobile / tablet: horizontal scroll row (swipe); scroll-snap optional polish */
 @media (max-width: 899px) {
   .highlights-strip ul {
     display: flex;
@@ -389,22 +418,451 @@ figcaption {
   }
 }
 
-/* Desktop: header, main, and footer share the wider highlights width */
-@media (min-width: 900px) {
-  header,
-  main,
-  footer {
-    max-width: var(--highlights-max);
+/* -----------------------------------------------------------------------------
+   Timeline — spine down the center, events alternate, photos scatter
+   Concept (not colors) matches a classic vertical history line:
+   date + title sit on the line; story lives in a box; pictures float nearby.
+   ----------------------------------------------------------------------------- */
+.page-timeline header,
+.page-timeline main,
+.page-timeline footer {
+  max-width: var(--timeline-max);
+}
+
+.page-timeline main > .month {
+  position: relative;
+  padding-top: 0.5rem;
+}
+
+/* Month badge sitting on the spine */
+.page-timeline .month > h2 {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0;
+  margin-bottom: var(--space-lg);
+  padding: 0.35rem 1.15rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pearl);
+  background: linear-gradient(135deg, var(--leaf), var(--ocean));
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 16px rgba(6, 58, 76, 0.18);
+}
+
+.page-timeline .month > ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+/* The vertical ocean line */
+.page-timeline .month > ol::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  margin-left: -2px;
+  background: linear-gradient(180deg, var(--lagoon), var(--palm), var(--ocean));
+  border-radius: var(--radius-pill);
+}
+
+.page-timeline .month > ol > li {
+  position: relative;
+  margin: 0 0 3.25rem;
+  padding: 0;
+}
+
+/*
+  Spine nodes (the gold balls).
+  Default = gold/coral gradient.
+  Your icon (if --timeline-node-image is a url) paints ON TOP of that gradient.
+*/
+.page-timeline .month > ol > li::before {
+  content: "";
+  position: absolute;
+  top: 1.15rem;
+  left: 50%;
+  z-index: 2;
+  width: var(--timeline-node-size);
+  height: var(--timeline-node-size);
+  margin-left: calc(var(--timeline-node-size) / -2);
+  border-radius: 50%;
+  background-image:
+    var(--timeline-node-image),
+    radial-gradient(circle at 35% 30%, #fff, var(--gold) 40%, var(--coral));
+  background-size: contain, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 4px var(--foam), 0 0 0 6px var(--lagoon);
+}
+
+/*
+  DIFFERENT icons on DIFFERENT balls:
+  1. Put files in images/ (node-shell.png, node-leaf.png, …)
+  2. On that event’s <li> in timeline.html, add a class:
+       <li class="node-shell">
+  3. Uncomment / copy a rule below and point it at your file.
+
+  Only that one event’s ball changes. Events with no extra class keep the gold ball.
+*/
+.page-timeline .month > ol > li.node-shell::before {
+  --timeline-node-image: url("images/node-shell.png");
+}
+
+.page-timeline .month > ol > li.node-leaf::before {
+  --timeline-node-image: url("images/node-leaf.png");
+}
+
+.page-timeline .month > ol > li.node-turtle::before {
+  --timeline-node-image: url("images/node-turtle.png");
+}
+
+/* Connector from node to the story */
+.page-timeline .month > ol > li::after {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  width: 2.4rem;
+  height: 3px;
+  background: var(--lagoon);
+}
+
+.page-timeline .month > ol > li:nth-child(odd)::after {
+  left: 50%;
+}
+
+.page-timeline .month > ol > li:nth-child(even)::after {
+  right: 50%;
+}
+
+.page-timeline .month article {
+  width: calc(50% - 2.6rem);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.page-timeline .month > ol > li:nth-child(odd) article {
+  margin-left: auto;
+}
+
+.page-timeline .month > ol > li:nth-child(even) article {
+  margin-right: auto;
+  text-align: right;
+}
+
+.page-timeline .month article time,
+.page-timeline .month article h3 {
+  display: block;
+  width: 100%;
+}
+
+.page-timeline .month article time {
+  margin-bottom: 0.15rem;
+}
+
+.page-timeline .month article h3 {
+  color: var(--ocean-deep);
+  margin-bottom: 0.65rem;
+}
+
+/* Description only — not the whole event — sits in a box */
+.page-timeline .month article > p {
+  display: inline-block;
+  text-align: left;
+  max-width: 100%;
+  padding: 0.9rem 1.05rem;
+  background: rgba(255, 248, 240, 0.94);
+  border: 1px solid rgba(10, 110, 138, 0.14);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Photos scatter around the story instead of stacking in a card (100% larger than first pass) */
+.page-timeline .month article figure {
+  display: inline-block;
+  vertical-align: top;
+  width: 92%;
+  max-width: 23rem;
+  margin: 0.45rem;
+  padding: 0.28rem;
+  background: var(--pearl);
+  border-radius: 12px;
+  box-shadow: var(--shadow-photo);
+  transform: rotate(-5deg);
+}
+
+.page-timeline .month article figure:nth-of-type(2n) {
+  width: 80%;
+  transform: rotate(6deg) translateY(0.35rem);
+}
+
+.page-timeline .month article figure:nth-of-type(3n) {
+  width: 72%;
+  transform: rotate(-8deg) translateY(-0.3rem);
+}
+
+.page-timeline .month article figure:nth-of-type(4n) {
+  transform: rotate(4deg) translateX(0.4rem);
+}
+
+.page-timeline .month article figure img,
+.page-timeline .month article video {
+  width: 100%;
+  height: 13.2rem;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/*
+  Loose photos — NOT inside an <article>. Place them as a child of
+  <section class="month"> (next to the <h2> or the <ol>).
+
+  HTML:
+    <img class="loose-photo" src="images/foo.jpg" alt=""
+         style="top: 18%; left: 4%;">
+
+  Change top / left / right / bottom in the style="" to slide it around
+  that month. Rotate with transform if you want a polaroid tilt.
+*/
+.page-timeline .month .loose-photo {
+  position: absolute;
+  z-index: 3;
+  width: 7.5rem;
+  height: auto;
+  border: 4px solid var(--pearl);
+  border-radius: 10px;
+  box-shadow: var(--shadow-photo);
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.page-timeline .month article figcaption:empty {
+  display: none;
+}
+
+.page-timeline .month > ol > li:nth-child(even) article figure {
+  float: none;
+}
+
+/* Timeline on phones: line on the left, one column */
+@media (max-width: 800px) {
+  .page-timeline .month > h2 {
+    margin-left: 0;
+    transform: none;
+  }
+
+  .page-timeline .month > ol::before {
+    left: 0.85rem;
+  }
+
+  .page-timeline .month > ol > li::before {
+    left: 0.85rem;
+    margin-left: calc(var(--timeline-node-size) / -2);
+  }
+
+  .page-timeline .month > ol > li::after,
+  .page-timeline .month > ol > li:nth-child(odd)::after,
+  .page-timeline .month > ol > li:nth-child(even)::after {
+    left: 1.35rem;
+    right: auto;
+    width: 1.1rem;
+  }
+
+  .page-timeline .month article,
+  .page-timeline .month > ol > li:nth-child(odd) article,
+  .page-timeline .month > ol > li:nth-child(even) article {
+    width: calc(100% - 2.2rem);
+    margin-left: 2.2rem;
+    margin-right: 0;
+    text-align: left;
+  }
+
+  .page-timeline .month article figure {
+    width: 44%;
   }
 }
 
 /* -----------------------------------------------------------------------------
-   11. Responsive tweak (one breakpoint)
+   Stats — same ocean canvas; each category has its own box + pill colors
+   ----------------------------------------------------------------------------- */
+.page-stats header,
+.page-stats main,
+.page-stats footer {
+  max-width: 52rem;
+}
 
-   Phones: slightly tighter padding. Nav already wraps via flex-wrap.
+.stat-block {
+  --stat-box: rgba(26, 155, 176, 0.16);
+  --stat-ink: var(--ocean-deep);
+  --stat-pill: var(--sand);
+  --stat-pill-ink: var(--ocean-deep);
+  padding: 1.1rem 1.2rem 0.4rem;
+  border-radius: 1.4rem;
+  background: var(--stat-box);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: var(--shadow-soft);
+}
 
-   NOTE: True “mobile operational” = viewport meta + fluid layouts (max-width,
-   clamp) + touch-friendly tap targets — not vw-only font sizes on body text.
+.stat-block > h2 {
+  margin-top: 0;
+  color: var(--stat-ink);
+}
+
+.stat-block--ocean {
+  --stat-box: rgba(10, 110, 138, 0.16);
+  --stat-ink: var(--ocean-deep);
+  --stat-pill: #f3e6c8;
+  --stat-pill-ink: #4a3510;
+}
+
+.stat-block--lagoon {
+  --stat-box: rgba(126, 200, 195, 0.35);
+  --stat-ink: #0c4a4a;
+  --stat-pill: #fff4d6;
+  --stat-pill-ink: #3f3310;
+}
+
+.stat-block--sand {
+  --stat-box: rgba(228, 210, 180, 0.55);
+  --stat-ink: #5a3d1c;
+  --stat-pill: #e8f6f4;
+  --stat-pill-ink: var(--ocean-deep);
+}
+
+.stat-block--coral {
+  --stat-box: rgba(224, 122, 95, 0.2);
+  --stat-ink: #7a2e1c;
+  --stat-pill: #f7ecd4;
+  --stat-pill-ink: #4a3010;
+}
+
+.stat-block--pearl {
+  --stat-box: rgba(197, 224, 200, 0.45);
+  --stat-ink: var(--leaf);
+  --stat-pill: #fbe7c6;
+  --stat-pill-ink: #4a3310;
+}
+
+.stat-block--jewel {
+  --stat-box: rgba(201, 162, 39, 0.18);
+  --stat-ink: #5c4708;
+  --stat-pill: #dceff5;
+  --stat-pill-ink: var(--ocean-deep);
+}
+
+.stat-block--leaf {
+  --stat-box: rgba(30, 107, 79, 0.16);
+  --stat-ink: var(--leaf);
+  --stat-pill: #f6efe3;
+  --stat-pill-ink: var(--ocean-deep);
+}
+
+.stat-block dl {
+  margin: 0 0 var(--space-md);
+}
+
+.stat-block dt {
+  font-weight: 700;
+  margin-top: 0.85rem;
+  margin-bottom: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(255, 248, 240, 0.72);
+  border-radius: var(--radius-md);
+  color: var(--stat-ink);
+}
+
+.stat-block dd {
+  margin: 0 0 0.75rem 0.35rem;
+  font-size: 1rem;
+}
+
+/* Short answers: sand/pearl jewelry-style pills */
+.stat-block dd:not(:has(p)) {
+  display: inline-block;
+  padding: 0.18rem 0.75rem;
+  background: var(--stat-pill);
+  color: var(--stat-pill-ink);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  box-shadow: 0 2px 0 rgba(6, 58, 76, 0.08);
+}
+
+.stat-block dd:not(:has(p)) data {
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  color: inherit;
+  font-weight: inherit;
+}
+
+.stat-block dd:has(p) {
+  display: block;
+  padding: 0.7rem 0.9rem;
+  background: rgba(255, 248, 240, 0.72);
+  border-radius: var(--radius-md);
+}
+
+.stat-block dd > p {
+  margin: 0;
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+.stat-block dd > p data,
+.stat-block > p data {
+  display: inline-block;
+  padding: 0.18rem 0.75rem;
+  margin: 0 0.1rem;
+  background: var(--stat-pill);
+  color: var(--stat-pill-ink);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  box-shadow: 0 2px 0 rgba(6, 58, 76, 0.08);
+}
+
+.stat-block > p {
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 248, 240, 0.72);
+  border-radius: var(--radius-md);
+  color: var(--stat-ink);
+}
+
+.stat-block article {
+  background: rgba(255, 248, 240, 0.8);
+  border: none;
+}
+
+.stat-block ol {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.stat-block ol li {
+  flex: 1 1 10rem;
+  margin: 0;
+}
+
+.stat-block figure img {
+  width: 100%;
+  height: 10rem;
+  object-fit: cover;
+}
+
+/* -----------------------------------------------------------------------------
+   Small screens
    ----------------------------------------------------------------------------- */
 @media (max-width: 600px) {
   header,
@@ -414,13 +872,8 @@ figcaption {
     padding-right: var(--space-xs);
   }
 
-  article {
-    padding: var(--space-xs);
-  }
-
   nav a {
-    /* ~44px min touch target guideline */
-    padding: 0.35rem 0;
+    padding: 0.4rem 0.7rem;
     display: inline-block;
   }
 }

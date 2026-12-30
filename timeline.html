@@ -4,10 +4,13 @@
     <meta charset="UTF-8"> <!--tells the browser to read characters, allows letters, accents, symbols, and emojis-->
     <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- enables a phone sized scale for phones-->
     <title>Time Capsule</title> <!--Tab name, not the major heading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css"> <!--sets a stylesheet that defaults to a css file, has the path and location-->
 </head>
 
-<body>
+<body class="page-timeline">
     <header> <!-- main website header-->
         <div class="header-top">
             <a class="site-logo" href="index.html" aria-label="Home">
@@ -26,8 +29,11 @@
     </header>
 
     <main>
-        <section>
+        <section class="month" id="january">
             <h2>January</h2>
+            <!-- Free-floating photo (not tied to an event). Uncomment and move with top/left:
+            <img class="loose-photo" src="images/your-file.jpg" alt="" style="top: 22%; left: 3%;">
+            -->
             <ol>
                 <li>
                     <article>
@@ -104,14 +110,14 @@
                         <h3>CARIRI Heritage Hackathon Commencement</h3>
                         <figure> <img src="images/Cariri3.png" alt=""></figure>
                         <p>Our teamwork was totally on display here, and we totally hit flow state too. I was coding like crazy, and you were drawing like crazy. Our game came out great, and Samuel killed it at the presentation. I really was proud of all of us.</p>
-                        <figure> <img src="images/Cariri1.png" alt=""></figure>
-                        <figure> <img src="images/Cariri2.png" alt=""></figure>
+                        <figure> <img src="images/Cariri1.jpg" alt=""></figure>
+                        <figure> <img src="images/Cariri2.jpg" alt=""></figure>
                     </article>
                 </li>
             </ol>
         </section>
 
-        <section>
+        <section class="month" id="february">
             <h2>February</h2>
             <ol>
                 <li>
@@ -168,7 +174,7 @@
             </ol>
         </section>
 
-        <section>
+        <section class="month" id="march">
             <h2>March</h2>
             <ol>
                 <li>
@@ -227,8 +233,8 @@
                         <time datetime="2026-03-29">Mar 29th</time>
                         <h3>Harel's Friend Group Created</h3>
                         <figure> <img src="images/harel1.jpg" alt=""></figure>
-                        <figure> <img src="images/harel3.jpg" alt=""></figure>
-                        <figure> <img src="images/harel2.jpg" alt=""></figure>
+                        <figure> <img src="images/harel3.jpeg" alt=""></figure>
+                        <figure> <img src="images/harel2.jpeg" alt=""></figure>
                         <p>With Sabrina gone and our more prolonged time spent in the Micro P lab, it was only a matter of time before we developed closer bonds with everyone in that lab, particularly Megan and Harel. No matter how the relationships with them might be right now, we can't forget how lovely the early days were.</p>
                     </article>
                 </li>
@@ -246,7 +252,7 @@
             </ol>
         </section>
 
-        <section>
+        <section class="month" id="april">
             <h2>April</h2>
             <ol>
                 <li>
@@ -300,7 +306,7 @@
             </ol>
         </section>
 
-        <section>
+        <section class="month" id="may">
             <h2>May</h2>
             <ol>
                 <li>
@@ -344,13 +350,13 @@
                         <figure> <img src="images/Bowling6.jpg" alt=""></figure>
                         <figure> <img src="images/Bowling3.jpg" alt=""></figure>
                         <p>Our first time bowling. Of course I had the best score, obviously, but you did really well too. You had the second-best score all day. We learnt that Samuel was terrible at bowling on this day. This was another sign of you being a good competitor; I love that competitive spirit you have. You aren't afraid not to be dainty. When 1st place is on the line, Imani Zakuri never holds back. I also felt some "attracton" tension between us this day as well. You were cute in that picture with you Samuel and Reema. I watched that one alot.</p>
-                        <video controls width="320" height="240" autoplay>
+                        <video controls width="320" height="240" autoplay muted playsinline>
                         <source src="images/BowlingVideo1.mp4" type="video/mp4">
                        
                         Your browser does not support the video tag.
                         </video>
 
-                        <video controls width="320" height="240" autoplay>
+                        <video controls width="320" height="240" autoplay muted playsinline>
                         <source src="images/BowlingVideo2.mp4" type="video/mp4">
                        
                         Your browser does not support the video tag.
@@ -415,7 +421,7 @@
             </ol>
         </section>
 
-        <section>
+        <section class="month" id="june">
             <h2>June</h2>
             <ol>
                 <li>
@@ -426,7 +432,7 @@
                         <p>There was the great Priority Bus Route strike this week. Samuel and I weren't sure how we would arrive at the event, but travelling wasn't a hassle. You came late, but it was still a good evening. TT Miles was vibes; Elisa, you, Samuel, and I got good exercise. Also, Khadija fell in love with Samuel on this day. It's a shame I didn't get to meet her.</p>
                         </video>
 
-                        <video controls autoplay>
+                        <video controls autoplay muted playsinline>
                         <source src="images/TTmiles.mp4" type="video/mp4">
                        
                         Your browser does not support the video tag.
@@ -534,7 +540,7 @@
             </ol>
         </section>
 
-        <section>
+        <section class="month" id="july">
             <h2>July</h2>
             <ol>
                 <li>
@@ -637,7 +643,7 @@
             </ol>
         </section>
 
-        <section>
+        <section class="month" id="august">
             <h2>August</h2>
             <ol>
                 <li>
@@ -650,7 +656,7 @@
 
                         <p>We went to watch Spider-Man to commemorate Megan's birthday and to see the greatest superhero ever in action. In 4DX! Firstly, we all gave Megan a gift with our handwritten message on the card. We were doing it frantically because we wanted to finish it before she arrived. We also learned about how Samuel truly felt towards her; he literally confessed his love for her. I love young love in action. Then after we tied in air hockey, which you tried to frame as your win, the movie began. It was so frigging cool. I know you weren't as high on it as I was, but you must admit that you too felt like you were Spider-Man in that theatre. Then on the ride back home we were semi-cuddled up, not fully. Aahh, you looked so pretty in your Spider-Man colours.</p>
                         <figure> <img src="images/BND3.jpg" alt=""></figure>
-                        <video controls  autoplay>
+                        <video controls  autoplay muted playsinline>
                         <source src="images/BNDVideo1.mp4" type="video/mp4">
                        
                         Your browser does not support the video tag.
@@ -739,7 +745,7 @@
             </ol>
         </section>
 
-        <section>
+        <section class="month" id="september">
             <h2>September</h2>
             <ol>
                 <li>
@@ -781,7 +787,7 @@
                         <time datetime="2026-09-18">September 18th</time> <!-- used to state the date-->
                         <h3>Spontaneous Applebee's</h3>
                         <p>The food was so bad y'all dropped me home to make up for it. Also, I think tonight was the first time I ever held your hand; it was really brief, right before you guys dropped me off.</p>
-                        <video controls  autoplay>
+                        <video controls  autoplay muted playsinline>
                         <source src="images/Apple1.mp4" type="video/mp4">
                        
                         Your browser does not support the video tag.
@@ -804,7 +810,7 @@
                         <time datetime="2026-09-23">September 23rd</time> <!-- used to state the date-->
                         <h3>Harel</h3>
                         <p>You literally shaved Harel's head on this random Friday night.</p>
-                        <video controls  autoplay>
+                        <video controls  autoplay muted playsinline>
                         <source src="images/harelshave.mp4" type="video/mp4">
                        
                         Your browser does not support the video tag.
@@ -831,7 +837,7 @@
             </ol>
         </section>
 
-        <section>
+        <section class="month" id="october">
             <h2>October</h2>
             <ol>
 
@@ -924,7 +930,7 @@
             </ol>
         </section>
 
-        <section>
+        <section class="month" id="november">
             <h2>November</h2>
             <ol>
                 <li>
@@ -970,7 +976,7 @@
             </ol>
         </section>
 
-        <section>
+        <section class="month" id="december">
             <h2>December</h2>
             <ol>
                 <li>
