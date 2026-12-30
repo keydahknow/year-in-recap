@@ -1,0 +1,296 @@
+/* =============================================================================
+   FirstSite — foundational styles (Phase 1)
+
+   This file is linked from every HTML page, so rules here apply site-wide.
+   Selectors match your semantic HTML (header, nav, main, etc.) — no classes yet.
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   1. Root font size & CSS variables
+
+   We set a base size on `html` so that `rem` units elsewhere are predictable:
+   1rem = this font size (unless the user overrides fonts in browser settings).
+
+   WHY NOT ONLY `vw` FOR ALL TEXT?
+   - `vw` = % of viewport width. Pure `vw` text can become unreadably small on
+     narrow phones or huge on ultra-wide screens.
+   - Mobile-friendly layout needs the viewport <meta> in HTML (you already have it)
+     PLUS sensible font sizes. `rem` + `clamp()` (below) is safer than vw alone.
+
+   `clamp(min, preferred, max)` lets type grow/shrink a little with screen width
+   (uses `vw` in the middle value) but never goes below/above the min/max.
+   ----------------------------------------------------------------------------- */
+:root {
+  --color-text: #1a1a1a;
+  --color-text-muted: #444;
+  --color-bg: #f8f8f6;
+  --color-surface: #ffffff;
+  --color-accent: #0d6e6e;
+  --color-accent-hover: #095555;
+  --max-content: 42rem; /* comfortable line length for reading (~66 characters) */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+}
+
+html {
+  /* Base for all `rem` sizes; respects user zoom / accessibility settings */
+  font-size: 100%;
+}
+
+/* -----------------------------------------------------------------------------
+   2. Box model & page shell
+
+   `margin: 0` on body removes the browser’s default outer gap so backgrounds
+   and full-width headers align to the screen edge.
+
+   `box-sizing: border-box` on all elements: width/height include padding and
+   border, so layouts are easier to reason about (industry-standard reset).
+   ----------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* -----------------------------------------------------------------------------
+   3. Typography
+
+   Fluid headings: scale slightly on wider viewports, capped so they never
+   dominate the page. Body copy stays at 1rem for stability.
+   ----------------------------------------------------------------------------- */
+h1 {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.2;
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.3;
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
+}
+
+h3 {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  line-height: 1.35;
+  margin-top: 0;
+  margin-bottom: var(--space-xs);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
+}
+
+/* Dates in timeline / highlights — scan visually, separate from event titles */
+time {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: var(--space-xs);
+}
+
+/* -----------------------------------------------------------------------------
+   4. Links
+
+   Distinct color + underline on hover; `:hover` only changes decoration so
+   keyboard users still see a clear default state.
+   ----------------------------------------------------------------------------- */
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* -----------------------------------------------------------------------------
+   5. Header, main, footer — shared page chrome
+
+   `max-width` + horizontal `auto` margins center the content column.
+   Header/footer share the same width as `main` so the site feels aligned.
+   ----------------------------------------------------------------------------- */
+header,
+main,
+footer {
+  max-width: var(--max-content);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-sm);
+  padding-right: var(--space-sm);
+}
+
+header {
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-sm);
+}
+
+/* Intro paragraph under nav — slightly softer so h1 stays the focal point */
+header > p {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+
+main {
+  padding-top: var(--space-sm);
+  padding-bottom: var(--space-lg);
+}
+
+footer {
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-lg);
+  border-top: 1px solid #ddd;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* -----------------------------------------------------------------------------
+   6. Navigation
+
+   Remove default list bullets; lay out links in a row on wide screens.
+   On narrow screens (see media query), they can wrap naturally.
+   ----------------------------------------------------------------------------- */
+nav ul {
+  list-style: none;
+  margin: 0 0 var(--space-sm);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+}
+
+nav li {
+  margin: 0;
+}
+
+nav a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* -----------------------------------------------------------------------------
+   7. Sections & articles (home, timeline, stats)
+
+   Space between major blocks; each event/card reads as its own unit.
+   ----------------------------------------------------------------------------- */
+main section {
+  margin-bottom: var(--space-lg);
+}
+
+article {
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm);
+  background-color: var(--color-surface);
+  border-radius: 6px;
+  border: 1px solid #e8e8e8;
+}
+
+/* Ordered timeline lists — room between events */
+main ol,
+main ul {
+  padding-left: 1.25rem;
+  margin-top: 0;
+}
+
+main li {
+  margin-bottom: var(--space-sm);
+}
+
+/* -----------------------------------------------------------------------------
+   8. Stats: definition lists (question → answer)
+
+   `dt` = question, `dd` = value. Reset default indent on `dd` for a clean stack.
+   ----------------------------------------------------------------------------- */
+dl {
+  margin: 0 0 var(--space-md);
+}
+
+dt {
+  font-weight: 600;
+  margin-top: var(--space-sm);
+  margin-bottom: 0.25rem;
+}
+
+dd {
+  margin-left: 0;
+  margin-bottom: var(--space-xs);
+  font-size: 1.15rem;
+  color: var(--color-accent);
+}
+
+/* Inline sentence stats (e.g. "You passed 8 courses") */
+section > p data,
+p data {
+  font-weight: 700;
+}
+
+/* -----------------------------------------------------------------------------
+   9. Images & video
+
+   `max-width: 100%` keeps media inside the column on small screens.
+   `height: auto` preserves aspect ratio when width shrinks.
+   HTML width/height attributes are optional; CSS controls display size.
+   ----------------------------------------------------------------------------- */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+figure {
+  margin: var(--space-sm) 0;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+/* -----------------------------------------------------------------------------
+   10. Responsive tweak (one breakpoint)
+
+   Phones: slightly tighter padding. Nav already wraps via flex-wrap.
+
+   NOTE: True “mobile operational” = viewport meta + fluid layouts (max-width,
+   clamp) + touch-friendly tap targets — not vw-only font sizes on body text.
+   ----------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  header,
+  main,
+  footer {
+    padding-left: var(--space-xs);
+    padding-right: var(--space-xs);
+  }
+
+  article {
+    padding: var(--space-xs);
+  }
+
+  nav a {
+    /* ~44px min touch target guideline */
+    padding: 0.35rem 0;
+    display: inline-block;
+  }
+}
