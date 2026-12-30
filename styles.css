@@ -140,7 +140,39 @@ header {
   padding-bottom: var(--space-sm);
 }
 
-/* Intro paragraph under nav — slightly softer so h1 stays the focal point */
+/* Top bar: logo (left) + nav links (right); sits above the page h1 */
+.header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.site-logo {
+  display: block;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Placeholder until you add a real logo <img> */
+.site-logo__placeholder {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.header-top nav ul {
+  margin-bottom: 0;
+  justify-content: flex-end;
+}
+
+/* Intro paragraph under h1 — slightly softer so h1 stays the focal point */
 header > p {
   color: var(--color-text-muted);
   font-size: 1.05rem;
@@ -203,6 +235,15 @@ article {
   background-color: var(--color-surface);
   border-radius: 6px;
   border: 1px solid #e8e8e8;
+}
+
+/* Home: teaser links — plain text, no “card” box */
+.home-teasers article {
+  padding: 0;
+  margin-bottom: var(--space-sm);
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
 }
 
 /* Ordered timeline lists — room between events */
@@ -272,30 +313,17 @@ figcaption {
 /* -----------------------------------------------------------------------------
    10. Home: Highlights strip (index.html only — section.highlights-strip)
 
-   Breaks out of narrow `main` on desktop so three cards sit in a wider row.
-   On phones/tablets: one horizontal scroll row (swipe), not three squeezed columns.
+   On desktop, `main` is already as wide as --highlights-max (see media query below).
+   On phones/tablets: horizontal scroll row (swipe), not three squeezed columns.
+
+   Image crop: fixed aspect-ratio box + object-fit: cover trims photos to the same
+   frame without editing the files. object-position adjusts which part shows (center
+   by default; use object-position: top for faces, etc.).
    ----------------------------------------------------------------------------- */
-.highlights-strip {
-  /* Center a viewport-wide band wider than the 42rem main column */
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  padding-left: max(var(--space-sm), calc((100vw - min(var(--highlights-max), 100vw)) / 2));
-  padding-right: max(var(--space-sm), calc((100vw - min(var(--highlights-max), 100vw)) / 2));
-  box-sizing: border-box;
-}
-
-.highlights-strip h2 {
-  max-width: var(--highlights-max);
-  margin-left: auto;
-  margin-right: auto;
-}
-
 .highlights-strip ul {
   list-style: none;
   padding-left: 0;
-  margin: 0 auto;
-  max-width: var(--highlights-max);
+  margin: 0;
 }
 
 .highlights-strip li {
@@ -325,6 +353,22 @@ figcaption {
   }
 }
 
+.highlights-strip figure {
+  margin: 0 0 var(--space-sm);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #e8e8e8;
+}
+
+.highlights-strip figure img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
 /* Mobile / tablet: horizontal scroll row (swipe); scroll-snap optional polish */
 @media (max-width: 899px) {
   .highlights-strip ul {
@@ -342,6 +386,15 @@ figcaption {
     flex: 0 0 85vw;
     max-width: 22rem;
     scroll-snap-align: start;
+  }
+}
+
+/* Desktop: header, main, and footer share the wider highlights width */
+@media (min-width: 900px) {
+  header,
+  main,
+  footer {
+    max-width: var(--highlights-max);
   }
 }
 
