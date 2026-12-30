@@ -27,7 +27,8 @@
   --color-surface: #ffffff;
   --color-accent: #0d6e6e;
   --color-accent-hover: #095555;
-  --max-content: 42rem; /* comfortable line length for reading (~66 characters) */
+  --max-content: 45rem; /* comfortable line length for reading (~66 characters) */
+  --highlights-max: 72rem; /* wider band for home page highlight cards (desktop) */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 1.5rem;
@@ -269,7 +270,83 @@ figcaption {
 }
 
 /* -----------------------------------------------------------------------------
-   10. Responsive tweak (one breakpoint)
+   10. Home: Highlights strip (index.html only — section.highlights-strip)
+
+   Breaks out of narrow `main` on desktop so three cards sit in a wider row.
+   On phones/tablets: one horizontal scroll row (swipe), not three squeezed columns.
+   ----------------------------------------------------------------------------- */
+.highlights-strip {
+  /* Center a viewport-wide band wider than the 42rem main column */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding-left: max(var(--space-sm), calc((100vw - min(var(--highlights-max), 100vw)) / 2));
+  padding-right: max(var(--space-sm), calc((100vw - min(var(--highlights-max), 100vw)) / 2));
+  box-sizing: border-box;
+}
+
+.highlights-strip h2 {
+  max-width: var(--highlights-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.highlights-strip ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 auto;
+  max-width: var(--highlights-max);
+}
+
+.highlights-strip li {
+  margin-bottom: 0;
+}
+
+.highlights-strip article {
+  margin-bottom: 0;
+  height: 100%;
+}
+
+/* Desktop: three highlights in one row inside the wide band */
+@media (min-width: 900px) {
+  .highlights-strip ul {
+    display: flex;
+    gap: var(--space-md);
+    align-items: stretch;
+  }
+
+  .highlights-strip li {
+    flex: 1 1 0;
+    min-width: 0; /* allows flex children to shrink below content width */
+  }
+
+  .highlights-strip article p {
+    font-size: 0.95rem;
+  }
+}
+
+/* Mobile / tablet: horizontal scroll row (swipe); scroll-snap optional polish */
+@media (max-width: 899px) {
+  .highlights-strip ul {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-sm);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-xs);
+  }
+
+  .highlights-strip li {
+    flex: 0 0 85vw;
+    max-width: 22rem;
+    scroll-snap-align: start;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   11. Responsive tweak (one breakpoint)
 
    Phones: slightly tighter padding. Nav already wraps via flex-wrap.
 
