@@ -1,244 +1,286 @@
-<!DOCTYPE html> 
-<html lang="en"> <!--start HTML code with these 2 lines above-->
-<head> <!-- Contains set up code for the site that suers can't see-->
-    <meta charset="UTF-8"> <!--tells the browser read characters, allows letters, accents, symbol, and emojis-->
-    <meta name="viewport" content="width=device-width, initial-scale=1" > <!-- enables a phone sized scale for phones-->
-    <title>Stats</title> <!--Tab name, not the major heading -->
+<!DOCTYPE html>
+<html lang="en-GB"> <!-- Start HTML code with these two lines above. -->
+<head> <!-- Contains set-up code for the site that users cannot see. -->
+    <meta charset="UTF-8"> <!-- Tells the browser to read characters; allows letters, accents, symbols, and emojis. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Enables a phone-sized scale for phones. -->
+    <title>Stats</title> <!-- Tab name, not the major heading. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css"> <!--sets a stylesheet that defualts to a css file, has the path and location-->
+    <link rel="stylesheet" href="styles.css"> <!-- Sets a stylesheet that defaults to a CSS file, with its path and location. -->
 </head>
 
 <body class="page-stats">
-<header> <!-- main website header-->
+    <header id="top"> <!-- Main website header. -->
         <div class="header-top">
-          <a class="site-logo" href="index.html" aria-label="Home">
-            <span class="site-logo__placeholder" aria-hidden="true"></span>
-          </a>
-          <nav> <!--Stores a banner/collection of links-->
-            <ul>
-              <li><a href="index.html">Home</a></li>
-              <li><a href="timeline.html">Zakuri Time Capsule</a></li>
-              <li><a href="stats.html">Imani Records</a></li>
-            </ul>
-          </nav>
+            <a class="site-logo" href="index.html" aria-label="Home">
+                <span class="site-logo__placeholder" aria-hidden="true"></span>
+            </a>
+            <nav> <!-- Stores a banner/collection of links. -->
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="timeline.html">Zakuri Time Capsule</a></li>
+                    <li><a href="stats.html">Imani Records</a></li>
+                </ul>
+            </nav>
         </div>
         <h1>The Imani Records</h1>
         <p>A "slightly awkward" tally of the things you did this year!</p>
     </header>
 
-
     <main>
-      <!--
-      <section>
-        <h2>Key Numbers In 2026</h2>
-        <ul>
-          <li><article>
-            <h3>PLACE HOLDER</h3>
-            <p><data value="0"></data></p>
-            <p>Place holder description</p>
-          </article></li>
+        <!--
+        <section>
+            <h2>Key Numbers in 2026</h2>
+            <ul>
+                <li>
+                    <article>
+                        <h3>PLACEHOLDER</h3>
+                        <p><data value="0"></data></p>
+                        <p>Placeholder description</p>
+                    </article>
+                </li>
+                <li>
+                    <article>
+                        <h3>PLACEHOLDER</h3>
+                        <p><data value="0"></data></p>
+                        <p>Placeholder description</p>
+                    </article>
+                </li>
+                <li>
+                    <article>
+                        <h3>PLACEHOLDER</h3>
+                        <p><data value="0"></data></p>
+                        <p>Placeholder description</p>
+                    </article>
+                </li>
+            </ul>
+        </section>
+        -->
 
-          <li><article>
-            <h3>PLACE HOLDER</h3>
-            <p><data value="0"></data></p>
-            <p>Place holder description</p>
-          </article></li>
+        <section class="stat-block stat-block--ocean">
+            <h2>Academia</h2>
+            <dl> <!-- Description list: contains the term <dt> and the details <dd>; doesn't take up space like an article. -->
+                <dt>How many assignments did you submit 10 minutes before the due date this year?</dt>
+                <dd><data value="17">17</data></dd>
 
-          <li><article>
-            <h3>PLACE HOLDER</h3>
-            <p><data value="0"></data></p>
-            <p>Place holder description</p>
-          </article></li>
-        </ul>
-      </section>
-      -->
-      
-      
+                <dt>How many times did you go to the Micro P Lab?</dt>
+                <dd><data value="109">109</data></dd>
 
+                <dt>How many labs did you submit?</dt>
+                <dd><data value="13">13</data></dd>
+            </dl>
 
-      <section class="stat-block stat-block--ocean">
-        <h2>Academia</h2>
-        <dl> <!--Description list, contains the term <dt> and the details <dd> doesn't hold up space like the article. -->
-          <dt>How many assignments did you submit 10 minutes before the due date this year?</dt>
-          <dd><data value="17"></data>17</dd>
+            <p>You passed <data value="8">8</data> courses this year.</p>
+            <p>You skipped Controls class <data value="19">19</data> times this year.</p>
+        </section>
 
-          <dt>How many times did you go to the Micro P Lab?</dt>
-          <dd><data value="109">109</data></dd>
+        <section class="stat-block stat-block--lagoon">
+            <h2>Extra Academia</h2>
+            <dl> <!-- Description list: contains the term <dt> and the details <dd>; doesn't take up space like an article. -->
+                <dt>How many ESS Instagram posts?</dt>
+                <dd><data value="31">31</data></dd>
 
-          <dt>How many labs did you submit?</dt>
-          <dd> <data value="13">13</data></dd>
-        </dl>
+                <dt>How many competitions/projects did you enter in 2026?</dt>
+                <dd>
+                    <data value="7">7</data>
+                    <button type="button" class="stat-more" data-open-dialog="dialog-competitions">See the list</button>
+                </dd>
 
-        <p>You passed <data value="8">8</data> courses this year.</p>
+                <dt>URC runs:</dt>
+                <dd><data value="5">3</data></dd>
 
-        <p>You skipped controls class<data value="19">19</data> times this year.</p>
-      </section>
+                <dt>How many UWI overnights did you attend?</dt>
+                <dd><data value="3">3</data></dd>
+            </dl>
 
+            <p>You were the PRO for <data value="4">4</data> organisations.</p>
+            <p>You submitted <data value="21">21</data> job/scholarship applications.</p>
+        </section>
 
-      <section class="stat-block stat-block--lagoon">
-        <h2>Extra Academia</h2>
-        <dl> <!--Description list, contains the term <dt> and the details <dd> doesn't hold up space like the article. -->
-          <dt>How many ESS Instagram posts?</dt>
-          <dd><data value="31">31</data></dd>
+        <section class="stat-block stat-block--sand">
+            <h2>Food</h2>
+            <dl> <!-- Description list: contains the term <dt> and the details <dd>; doesn't take up space like an article. -->
+                <dt>A dessert that you fell in love with second semester.</dt>
+                <dd><data value="Gelato">Gelato</data></dd>
 
-          <dt>How many competitions/projects did you enter in 2026?</dt>
-          <dd><data value="7">7</data></dd>
+                <dt>Most-bought fast food this year.</dt>
+                <dd><data value="Pita Pit">Pita Pit</data></dd>
 
-          <dt>URC runs:</dt>
-          <dd><data value="5">3</data></dd>
+                <dt>Unexpected new favourite food?</dt>
+                <dd><data value="Wing Hua vegetable soup">Wing Hua vegetable soup</data></dd>
 
-          <dt>How many UWI overnights did you attend?</dt>
-          <dd><data value="3">3</data></dd>
+                <dt>Average time to finish a drink?</dt>
+                <dd><data value="6.5">6.5 hours</data></dd>
 
+                <dt>Who gave you the best/tastiest food this year?</dt>
+                <dd><data value="Chef Khadija">Chef Khadija</data></dd>
+            </dl>
 
-        </dl>
+            <p>Your favourite time to eat was <time datetime="01:30">1:30 a.m.</time></p>
+            <p>Imani's signature food dish was <data value="KFC fries and tenders">KFC fries and tenders</data>!</p>
+            <p>Imani's top two baked goods this year were <data value="tres leches cake">tres leches cake</data> and <data value="Dough Bomb doughnuts">Dough Bomb doughnuts</data>.</p>
+        </section>
 
-        
+        <section class="stat-block stat-block--coral">
+            <h2>Entertainment/Media</h2>
+            <dl> <!-- Description list: contains the term <dt> and the details <dd>; doesn't take up space like an article. -->
+                <dt>How many times did Keedanu beat you in Scrabble?</dt>
+                <dd><data value="0">Absolutely zero times.</data></dd>
 
-        <p>You were the PRO for <data value="4">4</data> organisations.</p>
+                <dt>How many times did we go to the cinema this year?</dt>
+                <dd>
+                    <data value="12">12</data>
+                    <button type="button" class="stat-more" data-open-dialog="dialog-cinema">See which ones</button>
+                </dd>
 
-        <p>You submitted <data value="21">21</data> job/scholarship applications.</p>
-      </section>
+                <dt>What is our chess head-to-head?</dt>
+                <dd>We played 65 games together: we drew <data value="3">3</data> games, you lost <data value="51">51</data> games, and you won <data value="11">11</data> games. Nothing is fishy here.</dd>
 
+                <dt>What game dominated your October?</dt>
+                <dd><data value="The Ant Game">The Ant Game</data></dd>
 
-      <section class="stat-block stat-block--sand">
-        <h2>Food</h2>
-        <dl> <!--Description list, contains the term <dt> and the details <dd> doesn't hold up space like the article. -->
-          <dt>A dessert that you fell in love with second semester.</dt>
-          <dd><data value="Gelato">Gelato</data></dd>
+                <dt>How many episodes of The Polygamist did we watch together?</dt>
+                <dd><data value="11">11</data></dd>
+            </dl>
 
-          <dt>Most bought fast food this year.</dt>
-          <dd><data value="Pita Pit">Pita Pit</data></dd>
+            <p>Your most anticipated series this year was <data value="Bridgerton Season 4">Bridgerton Season 4</data>, though <data value="Love Is Blind Boston">Love Is Blind Boston</data> was also hot on your radar.</p>
+            <p>We played Overcooked <data value="4">4</data> times with Harel.</p>
+            <p>You were a <data value="97">97th</data>-percentile Instagram scroller in Trinidad this year.</p>
+            <p>We watched <data value="18">18</data> movies/shows together.</p>
+        </section>
 
-          <dt>Unexpected new favorite food?</dt>
-          <dd><data value="Wing Hua vegetable soup"> Wing Hua vegetable soup</data></dd>
+        <section class="stat-block stat-block--pearl">
+            <h2>You Through My Eyes</h2>
+            <dl> <!-- Description list: contains the term <dt> and the details <dd>; doesn't take up space like an article. -->
+                <dt>How many times you said "Anyways"?</dt>
+                <dd>
+                    <data value="1873">1,873 times</data>
+                    <button type="button" class="stat-more" data-open-dialog="dialog-anyways">The evidence</button>
+                </dd>
 
-          <dt>Average time to finish a drink?</dt>
-          <dd><data value="6.5">6.5 hours</data></dd>
+                <dt>You bit your nails how many times this year?</dt>
+                <dd><data value="2920">2,920 times</data></dd>
 
-          <dt>Who gave you the best/tastiest food this year?</dt>
-          <dd><data value="Chef Khadija"> Chef Khadija</data></dd>
-          
-        </dl>
+                <dt>Your favourite phrase?</dt>
+                <dd><data value="You hate me!">You hate me!</data></dd>
 
-        <p>Your favorite time to eat was <time datetime="01:30">1:30am</time></p>
+                <dt>Your favourite emoji?</dt>
+                <dd><data value="😭">😭</data></dd>
+            </dl>
 
-        <p>Imani's signature food dish was <data value="KFC fries and tenders">KFC fries and tenders</data>!</p>
+            <p>You said "wawww" and then giggled an <data value="infinite">infinite</data> number of times because I have you laughing so much!</p>
+            <p>I admitted that #imaniisalwaysright <data value="6">6</data> times this year.</p>
 
-        <p>Imani's top 2 baked goods this year were <data value="tres leche cake">tres leche cake</data> and <data value="Dough Bomb donuts"> Dough Bomb dounts</data>.</p>
+            <h2>Top Imani Facial Expressions of 2026</h2>
+            <ol>
+                <li>
+                    <figure>
+                        <img src="images/ImaniFullSmile1.jpg" alt="That gorgeous smile, a classic in 2026 and beyond."> <!-- src gets the image file; alt describes the image. -->
+                        <figcaption>That gorgeous, unbridled smile: a classic in 2026 and beyond.</figcaption> <!-- Figure caption. -->
+                    </figure>
+                </li>
+                <li>
+                    <figure>
+                        <img src="images/ImaniControlledSmile3.jpg" alt="Imani's controlled smile.">
+                        <figcaption>It's your controlled smile; I swear it's so seductive every time you pull it out. If you make this face and tell me to do something, I am going to do it.</figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <figure>
+                        <img src="images/ImaniBlush1.jpg" alt="Imani blushing.">
+                        <figcaption>When it's too funny or I say something cute, you pull this one out. It's so cute; I just want to pinch your cheeks 😳.</figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <figure>
+                        <img src="images/ImaniCoveredLaugh1.jpg" alt="Imani covering a laugh.">
+                        <figcaption>When you want to hide your full smile, you usually use your hand to cover it. It's still just as gorgeous no matter how you try to hide it 🤭.</figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <figure>
+                        <img src="images/ImaniTongueOut1.jpg" alt="Imani sticking her tongue out.">
+                        <figcaption>When you're feeling extra, you stick out your tongue for pictures. It's so hot—I'm sorry, okay, but it is 😝.</figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <figure>
+                        <img src="images/ImaniKissyFace1.jpg" alt="Imani making a kissy face.">
+                        <figcaption>Kissy face, kissy face 😗.</figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <figure>
+                        <img src="images/ImaniStoic1.jpg" alt="Imani's calm, stoic face.">
+                        <figcaption>When the scene calms down and we are just sitting on a bench enjoying each other's company, and you close your eyes, this is the face I see. This is the most gorgeous, beautiful, elegant thing that I am privileged to see. You're exemplary, you're stunning, you're Imani Zakuri.</figcaption>
+                    </figure>
+                </li>
+            </ol>
+        </section>
 
-      </section>
+        <section class="stat-block stat-block--jewel">
+            <h2>Craziest Messages</h2>
+        </section>
 
-
-      <section class="stat-block stat-block--coral">
-        <h2>Entertainment/Media</h2>
-        <dl> <!--Description list, contains the term <dt> and the details <dd> doesn't hold up space like the article. -->
-          <dt>How many times did Keedanu beat you in scrabble?”</dt>
-          <dd><data value="0">Absolutely zero times.</data></dd>
-
-          <dt>How many times did we go to the Cinemas this year?</dt>
-          <dd><data value="7">12</data></dd>
-
-          <dt>What is our chess head to head?</dt>
-          <dd><p>We played 65 games together, we drew <data value="3">3</data> games, you lost <data value="51">51</data> games and you won <data value="11">11</data>games. Nothing is fishy here.</p></dd>
-
-          <dt>What game dominated your October?</dt>
-          <dd><data value="The Ant Game">The Ant Game</data></dd>
-
-          <dt>How many episodes of the polygamist did we watch together?</dt>
-          <dd><data value="11">11</data></dd>
-        </dl>
-
-        <p>Your most anticipated series this year was the <data value="Bridgerton Season 4"> Bridgerton Season 4</data> but <data value="Love is Blind Boston"> Love is Blind Boston</data> was also hot on your Radar </p>
-
-        <p>We played overcooked <data value="4">4</data> times with harel.</p>
-
-        <p>You were a <data value="97">97th</data> percentile instagram scroller in Trinidad this year.</p>
-
-        <p>We watched <data value="18">18</data> movies/shows together.</p>
-      </section>
-
-      <section class="stat-block stat-block--pearl">
-        <h2>You Through My Eyes</h2>
-        <dl> <!--Description list, contains the term <dt> and the details <dd> doesn't hold up space like the article. -->
-          <dt>How many times you said “Anyways”?</dt>
-          <dd><data value="1873">1873 times</data></dd>
-
-          <dt>You bit your nails how many times this year?</dt>
-          <dd><data value="2920">2920 times</data></dd>
-
-          <dt>Your favorite phrase? </dt>
-          <dd><data value="You hate me!">You hate me!</data></dd>
-
-          <dt>Your favorite emoji? </dt>
-          <dd><data value="😭">😭</data></dd>
-
-
-        </dl>
-
-        <p>You said wawww then giggled an <data value="infinite"> infinite</data>number of times because I have you laughing so much!</p>
-
-        <p>I admitted that #imaniisalwaysright <data value="6">6</data> times this year.</p>
-        <h2>Top Imani Facial Expressions of 2026</h2>
-    <ol>
-      <li>
-        <figure>
-          <img src="images/ImaniAtOneWood.jpg" alt="That gorgeous smile, its a classic, in 2026 and beyond." width="400" height="300"> <!-- src gets the file for the image alt describes the image.-->
-          <figcaption>#1 — E</figcaption> <!-- figure caption-->
-        </figure>
-      </li>
-      <li>
-        <figure>
-          <img src="images/shell-win.jpg" alt="Shell first place" width="400" height="300">
-          <figcaption>#2 — t</figcaption>
-        </figure>
-      </li>
-      <li>
-        <figure>
-          <img src="images/msb-hike.jpg" alt="On ke" width="400" height="300">
-          <figcaption>#3 — Mount St Benedict</figcaption>
-        </figure>
-      </li>
-    </ol>
-
-
-
-      </section>
-      <section class="stat-block stat-block--jewel">
-        <h2>Craziest Messages</h2>
-      </section>
-
-      
-
-
-      <section class="stat-block stat-block--leaf">
-        <h2>Personal Development</h2>
-        <ul>
-          <li><article>
-            <h3>Imani Gained Confidence in 2026</h3>
-            <p>You grew as a presenter through out the entire year. From shying away at the Cariri awards presentation, to telling year 1s about IEEE and becoming a student champion</p>
-          </article></li>
-
-          <li><article>
-            <h3>Imani Was a Winner in 2026</h3>
-            <p>You placed top 10 in <data value="4">4</data> competitions</p>
-            <p>You put yourself out there delivered and suceeded</p>
-          </article></li>
-
-          <li><article>
-            <h3>Imani Grew With Others in 2026</h3>
-            <p>Your growth wasn't internal, in 2026 you formed multiple new bonds and grew some from the year before. On behalf of them all I ask you to keep growing with us. </p>
-            
-          </article></li>
-        </ul>
-      </section>
-
+        <section class="stat-block stat-block--leaf">
+            <h2>Personal Development</h2>
+            <ul>
+                <li>
+                    <article>
+                        <h3>Imani Gained Confidence in 2026</h3>
+                        <p>You grew as a presenter throughout the entire year, from shying away at the CARIRI awards presentation to telling Year 1s about IEEE and becoming a student champion.</p>
+                    </article>
+                </li>
+                <li>
+                    <article>
+                        <h3>Imani Was a Winner in 2026</h3>
+                        <p>You placed top 10 in <data value="4">4</data> competitions.</p>
+                        <p>You put yourself out there, delivered, and succeeded.</p>
+                    </article>
+                </li>
+                <li>
+                    <article>
+                        <h3>Imani Grew with Others in 2026</h3>
+                        <p>Your growth wasn't internal; in 2026 you formed multiple new bonds and grew some from the year before. On behalf of them all, I ask you to keep growing with us.</p>
+                    </article>
+                </li>
+            </ul>
+        </section>
     </main>
 
+    <dialog id="dialog-cinema" class="site-dialog">
+        <h2>Cinema trips</h2>
+        <p>Edit this list to match the real dates. Each link can jump to the Time Capsule.</p>
+        <ul>
+            <li><a href="timeline.html#october">A night at the pictures</a></li>
+            <li><a href="timeline.html#december">Sunrise of the Reaping</a></li>
+        </ul>
+        <button type="button" data-close-dialog>Close</button>
+    </dialog>
+    <dialog id="dialog-competitions" class="site-dialog">
+        <h2>Competitions and projects</h2>
+        <ul>
+            <li><a href="timeline.html#january">CARIRI Heritage Hackathon</a></li>
+            <li><a href="timeline.html#february">Shell NXplorers</a></li>
+            <li><a href="timeline.html#may">Shell awards</a></li>
+        </ul>
+        <button type="button" data-close-dialog>Close</button>
+    </dialog>
+    <dialog id="dialog-anyways" class="site-dialog">
+        <h2>The “Anyways” archive</h2>
+        <p>Scientific method: every time you said it, I tallied. The number is the bit. The joke is that you still don’t believe me.</p>
+        <button type="button" data-close-dialog>Close</button>
+    </dialog>
+    <dialog id="secret-note" class="site-dialog">
+        <h2>A note just for you</h2>
+        <p>You found the hidden message. I am proud of you — not only for 2026, but for every time you kept going when it would have been easier to stop. I love you. — Keedanu</p>
+        <p class="secret-hint">Hint for next time: try the Konami code, or type <kbd>anyways</kbd>.</p>
+        <button type="button" data-close-dialog>Close</button>
+    </dialog>
+    <a class="back-to-top" href="#top">Back to top</a>
     <footer>
-    <p>Handcoded with love and mostly no AI - Love Keedanu 💚💙</p>
+        <p>Hand-coded with love and mostly no AI – Love, Keedanu 💚💙</p>
     </footer>
     <script src="script.js" defer></script>
 </body>
