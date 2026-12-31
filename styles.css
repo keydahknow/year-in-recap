@@ -454,10 +454,11 @@ figcaption {
 }
 
 .page-timeline .month > ol {
+  position: relative;
+  z-index: 2;
   list-style: none;
   padding: 0;
   margin: 0;
-  position: relative;
 }
 
 /* The vertical ocean line */
@@ -639,7 +640,7 @@ figcaption {
 .page-timeline .month .loose-photo--lg,
 .page-timeline .month .loose-photo--xl {
   position: absolute;
-  z-index: 3;
+  z-index: 0; /* sit behind event text and photos; empty gaps still show the decoration */
   width: 7.5rem;
   height: auto;
   margin: 0;
@@ -711,6 +712,14 @@ figcaption {
 
   .page-timeline .month article figure {
     width: 44%;
+  }
+
+  /* Phones are one column — decorations would sit on top of every event. Hide them. */
+  .page-timeline .month .loose-photo,
+  .page-timeline .month .loose-photo--sm,
+  .page-timeline .month .loose-photo--lg,
+  .page-timeline .month .loose-photo--xl {
+    display: none;
   }
 }
 
