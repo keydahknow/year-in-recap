@@ -513,7 +513,7 @@ figcaption {
   Only that one event’s ball changes. Events with no extra class keep the gold ball.
 */
 .page-timeline .month > ol > li.node-shell1::before {
-  --timeline-node-image: url("images/SeaShell1.jpeg");
+  --timeline-node-image: url("images/SeaShell2.jpeg");
 }
 
 .page-timeline .month > ol > li.node-shell2::before {
@@ -634,7 +634,10 @@ figcaption {
   Change top / left / right / bottom in the style="" to slide it around
   that month. Rotate with transform if you want a polaroid tilt.
 */
-.page-timeline .month .loose-photo {
+.page-timeline .month .loose-photo,
+.page-timeline .month .loose-photo--sm,
+.page-timeline .month .loose-photo--lg,
+.page-timeline .month .loose-photo--xl {
   position: absolute;
   z-index: 3;
   width: 7.5rem;
@@ -647,10 +650,16 @@ figcaption {
   pointer-events: none;
 }
 
-/* Size variants — add next to loose-photo, e.g. class="loose-photo loose-photo--lg" */
+/* Size variants — still add these next to loose-photo, e.g. class="loose-photo loose-photo--lg" */
 .page-timeline .month .loose-photo--sm { width: 4.5rem; }
 .page-timeline .month .loose-photo--lg { width: 12rem; }
 .page-timeline .month .loose-photo--xl { width: 16rem; }
+
+/* Add this class to skip the pearl polaroid frame */
+.page-timeline .month .loose-photo--noborder {
+  border: none;
+  box-shadow: none;
+}
 
 .page-timeline .month figure.loose-photo img {
   width: 100%;
