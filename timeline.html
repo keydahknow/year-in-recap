@@ -8,13 +8,37 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css"> <!--sets a stylesheet that defaults to a css file, has the path and location-->
+    <script>
+      if (localStorage.getItem("imani-recap") === "open") {
+        document.documentElement.classList.add("is-unlocked");
+      }
+    </script>
 </head> <!--<a href='https://pngtree.com/freepng/mexican-flag-texture-brush_6835630.html'>png image from pngtree.com/</a>-->
 
 <body class="page-timeline">
+    <div id="site-gate" class="site-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+        <form class="gate-card" data-gate-form>
+            <img class="gate-potato" src="images/potato2.png" alt="">
+            <h1 id="gate-title">Imani's 2026 Recap</h1>
+            <p>This year is locked. Enter the password to come in.</p>
+            <button type="button" class="gate-hint-btn" data-show-hints>Need a hint?</button>
+            <p class="gate-hints" hidden>
+                <strong>Hints</strong><br>
+                keedanu's favourite number<br>
+                your favorite food
+            </p>
+            <label>
+                Password
+                <input type="password" name="password" autocomplete="off" required>
+            </label>
+            <button type="submit">Enter</button>
+            <p class="gate-error" hidden>Not quite — try the hints again.</p>
+        </form>
+    </div>
     <header id="top"> <!-- main website header-->
         <div class="header-top">
             <a class="site-logo" href="index.html" aria-label="Home">
-                <span class="site-logo__placeholder" aria-hidden="true"></span>
+                <img src="images/potato2.png" alt="">
             </a>
             <nav> <!--Stores a banner/collection of links-->
                 <ul>
@@ -203,6 +227,9 @@
 
         <section class="month" id="march">
             <h2>March</h2>
+
+<figure> <img class="loose-photo--xl loose-photo--noborder" src="images/mosque1.png" alt="" style="top: 40%; right: 4%; transform: rotate(0deg);"></figure>
+
             <ol>
                 <li>
                     <article>
@@ -356,7 +383,7 @@
                     </article>
                 </li>
 
-                <li>
+                <li class="node-bowl">
                     <article>
                         <time datetime="2026-05-07">May 7th</time> <!-- used to state the date-->
                         <h3>Trini Hot Chicken (THC)</h3>
@@ -368,7 +395,7 @@
                     </article>
                 </li>
 
-                <li>
+                <li class="node-bowl">
                     <article>
                         <time datetime="2026-05-07">May 7th</time> <!-- used to state the date-->
                         <h3>Bowling!</h3>
@@ -674,7 +701,7 @@
         <section class="month" id="august">
             <h2>August</h2>
             <ol>
-                <li>
+                <li class="node-camera">
                     <article>
                         <time datetime="2026-08-04">August 4th</time> <!-- used to state the date-->
                         <h3>Spider-Man: Brand New Day</h3>
@@ -692,7 +719,7 @@
                     </article>
                 </li>
 
-                <li>
+                <li >
                     <article>
                         <time datetime="2026-08-08">August 8th</time> <!-- used to state the date-->
                         <h3>Pickleball Pt. 2</h3>
@@ -712,7 +739,7 @@
                     </article>
                 </li>
 
-                <li>
+                <li class="node-camera">
                     <article>
                         <time datetime="2026-08-12">August 12th</time> <!-- used to state the date-->
                         <h3>The Odyssey</h3>
@@ -770,6 +797,18 @@
                         <figure> <img src="images/2nightbeach4.jpg" alt=""></figure>
                     </article>
                 </li>
+
+                <li>
+                    <article>
+                        <time datetime="2026-08-28">August 28th</time> <!-- used to state the date-->
+                        <h3>Independance Day</h3>
+                        <figure> <img src="" alt=""></figure>
+                        <p>This is the last event I added to this timeline because I totally forget about it. But yes I went all over this day parade, walking from st Anns, going last Cuevas, walking from Belmont to the savannah and learning too much about town for one day. I crossed the savannah so many times, but each of those 1000 miles were worth it because I got to just see you that night. Dun dun dunna dunna dun. Do you remember how cool tha tdrone show was?!!</p>
+                        
+                    </article>
+                </li>
+
+
             </ol>
         </section>
 
@@ -887,7 +926,7 @@
                     </article>
                 </li>
 
-                <li>
+                <li class="node-camera">
                     <article>
                         <time datetime="2026-10-04">Oct 4th</time>
                         <h3>Our First Date (Technically)</h3>
@@ -969,7 +1008,7 @@
                     </article>
                 </li>
 
-                <li>
+                <li class="node-camera">
                     <article>
                         <time datetime="2026-11-09">Nov 9th</time>
                         <h3>Clayface</h3>

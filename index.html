@@ -8,14 +8,37 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css"> <!-- Sets a stylesheet that defaults to a CSS file, with its path and location. -->
+    <script>
+      if (localStorage.getItem("imani-recap") === "open") {
+        document.documentElement.classList.add("is-unlocked");
+      }
+    </script>
 </head>
 
 <body class="page-home">
+    <div id="site-gate" class="site-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+        <form class="gate-card" data-gate-form>
+            <img class="gate-potato" src="images/potato2.png" alt="">
+            <h1 id="gate-title">Imani's 2026 Recap</h1>
+            <p>This year is locked. Enter the password to come in.</p>
+            <button type="button" class="gate-hint-btn" data-show-hints>Need a hint?</button>
+            <p class="gate-hints" hidden>
+                <strong>Hints</strong><br>
+                keedanu's favourite number<br>
+                your favorite food
+            </p>
+            <label>
+                Password
+                <input type="password" name="password" autocomplete="off" required>
+            </label>
+            <button type="submit">Enter</button>
+            <p class="gate-error" hidden>Not quite — try the hints again.</p>
+        </form>
+    </div>
     <header> <!-- Main website header. -->
         <div class="header-top">
             <a class="site-logo" href="index.html" aria-label="Home">
-                <!-- Logo image goes here later, e.g. <img src="images/logo.png" alt=""> -->
-                <span class="site-logo__placeholder" aria-hidden="true"></span>
+                <img src="images/potato2.png" alt="">
             </a>
             <nav> <!-- Stores a banner/collection of links. -->
                 <ul>

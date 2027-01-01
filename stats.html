@@ -8,13 +8,37 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css"> <!-- Sets a stylesheet that defaults to a CSS file, with its path and location. -->
+    <script>
+      if (localStorage.getItem("imani-recap") === "open") {
+        document.documentElement.classList.add("is-unlocked");
+      }
+    </script>
 </head>
 
 <body class="page-stats">
+    <div id="site-gate" class="site-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+        <form class="gate-card" data-gate-form>
+            <img class="gate-potato" src="images/potato2.png" alt="">
+            <h1 id="gate-title">Imani's 2026 Recap</h1>
+            <p>This year is locked. Enter the password to come in.</p>
+            <button type="button" class="gate-hint-btn" data-show-hints>Need a hint?</button>
+            <p class="gate-hints" hidden>
+                <strong>Hints</strong><br>
+                keedanu's favourite number<br>
+                your favorite food
+            </p>
+            <label>
+                Password
+                <input type="password" name="password" autocomplete="off" required>
+            </label>
+            <button type="submit">Enter</button>
+            <p class="gate-error" hidden>Not quite — try the hints again.</p>
+        </form>
+    </div>
     <header id="top"> <!-- Main website header. -->
         <div class="header-top">
             <a class="site-logo" href="index.html" aria-label="Home">
-                <span class="site-logo__placeholder" aria-hidden="true"></span>
+                <img src="images/potato2.png" alt="">
             </a>
             <nav> <!-- Stores a banner/collection of links. -->
                 <ul>
@@ -130,7 +154,7 @@
 
                 <dt>How many times did we go to the cinema this year?</dt>
                 <dd>
-                    <data value="12">12</data>
+                    <data value="7">7</data>
                     <button type="button" class="stat-more" data-open-dialog="dialog-cinema">See which ones</button>
                 </dd>
 
@@ -221,6 +245,31 @@
 
         <section class="stat-block stat-block--jewel">
             <h2>Craziest Messages</h2>
+            <div class="message-gallery" data-gallery>
+                <button type="button" class="gallery-nav gallery-nav--prev" aria-label="Previous message">←</button>
+                <div class="gallery-viewport">
+                    <figure class="gallery-slide is-active">
+                        <img src="images/crazyMes1.jpeg" alt="Craziest message 1">
+                    </figure>
+                    <figure class="gallery-slide">
+                        <img src="images/crazyMes2.jpeg" alt="Craziest message 2">
+                    </figure>
+                    <figure class="gallery-slide">
+                        <img src="images/crazyMes3.jpeg" alt="Craziest message 3">
+                    </figure>
+                    <figure class="gallery-slide">
+                        <img src="images/crazyMes4.jpeg" alt="Craziest message 4">
+                    </figure>
+                    <figure class="gallery-slide">
+                        <img src="images/crazyMes5.jpeg" alt="Craziest message 5">
+                    </figure>
+                    <figure class="gallery-slide">
+                        <img src="images/crazyMes6.jpeg" alt="Craziest message 6">
+                    </figure>
+                </div>
+                <button type="button" class="gallery-nav gallery-nav--next" aria-label="Next message">→</button>
+                <p class="gallery-status" aria-live="polite">1 / 6</p>
+            </div>
         </section>
 
         <section class="stat-block stat-block--leaf">
@@ -251,30 +300,41 @@
 
     <dialog id="dialog-cinema" class="site-dialog">
         <h2>Cinema trips</h2>
-        <p>Edit this list to match the real dates. Each link can jump to the Time Capsule.</p>
+        <p>We watched these on the big screen together: .</p>
         <ul>
-            <li><a href="timeline.html#october">A night at the pictures</a></li>
-            <li><a href="timeline.html#december">Sunrise of the Reaping</a></li>
+            <li>The Backrooms</li>
+            <li>Spiderman Brand New</li>
+            <li>The Odessey</li>
+            <li>Resident Evil</li>
+            <li>Clayface</li>
+            <li>Hunger Games-Sunrise of the Reaping</li>
+            <li>Doomsday</li>
         </ul>
         <button type="button" data-close-dialog>Close</button>
     </dialog>
     <dialog id="dialog-competitions" class="site-dialog">
         <h2>Competitions and projects</h2>
         <ul>
-            <li><a href="timeline.html#january">CARIRI Heritage Hackathon</a></li>
-            <li><a href="timeline.html#february">Shell NXplorers</a></li>
-            <li><a href="timeline.html#may">Shell awards</a></li>
+            <li>CARIRI Heritage Hackathon</a></li>
+            <li>Shell NXplorers</a></li>
+            <li>Cyber Secrurity Hackathon</a></li>
+            <li>IEEE Hackathon</a></li>
+            <li>IEEE Response Quest</li>
+            <li>CANTO </li>
+            <li>Carisurg</li>
+
+
         </ul>
         <button type="button" data-close-dialog>Close</button>
     </dialog>
     <dialog id="dialog-anyways" class="site-dialog">
         <h2>The “Anyways” archive</h2>
-        <p>Scientific method: every time you said it, I tallied. The number is the bit. The joke is that you still don’t believe me.</p>
+        <p>I used the scientific method, just trust me bro.</p>
         <button type="button" data-close-dialog>Close</button>
     </dialog>
     <dialog id="secret-note" class="site-dialog">
         <h2>A note just for you</h2>
-        <p>You found the hidden message. I am proud of you — not only for 2026, but for every time you kept going when it would have been easier to stop. I love you. — Keedanu</p>
+        <p>You found the hidden message. However I didn't really have any secrets to share. I don't you'll find this at all, so lets go with if you ever find this we have to get married. I won't cheat and help you find even though i would love to  — Keedanu</p>
         <p class="secret-hint">Hint for next time: try the Konami code, or type <kbd>anyways</kbd>.</p>
         <button type="button" data-close-dialog>Close</button>
     </dialog>

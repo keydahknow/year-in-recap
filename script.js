@@ -21,12 +21,64 @@
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
+  setupGate();
   markCurrentNav();
   setupDialogs();
   setupMonthFilter();
   setupCountUp();
   setupHiddenMessage();
   setupBackToTop();
+  setupMessageGallery();
+
+  /* ----- 0. Password gate -----------------------------------------------
+     Markup: <div id="site-gate"> with <form data-gate-form>.
+     A tiny script in each page's <head> adds .is-unlocked if she already
+     entered, so the recap does not flash before this file loads.
+     Spaces and capital letters are ignored so "21 mashed potatoes" still works.
+  */
+  function setupGate() {
+    const form = document.querySelector("[data-gate-form]");
+    if (!form) {
+      return;
+    }
+
+    if (document.documentElement.classList.contains("is-unlocked")) {
+      return;
+    }
+
+    const input = form.querySelector("input[name='password']");
+    const error = form.querySelector(".gate-error");
+    const hints = form.querySelector(".gate-hints");
+    const hintBtn = form.querySelector("[data-show-hints]");
+    if (input) {
+      input.focus();
+    }
+
+    function revealHints() {
+      if (hints) {
+        hints.hidden = false;
+      }
+      if (hintBtn) {
+        hintBtn.hidden = true;
+      }
+    }
+
+    if (hintBtn) {
+      hintBtn.addEventListener("click", revealHints);
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const guess = (input.value || "").replace(/\s+/g, "").toLowerCase();
+      if (guess === "21mashedpotatoes") {
+        localStorage.setItem("imani-recap", "open");
+        document.documentElement.classList.add("is-unlocked");
+      } else if (error) {
+        error.hidden = false;
+        input.select();
+      }
+    });
+  }
 
   /* ----- 1. Current page in the nav ------------------------------------- */
   function markCurrentNav() {
@@ -246,5 +298,67 @@
 
     window.addEventListener("scroll", update, { passive: true });
     update();
+  }
+
+  /* ----- 7. Craziest Messages gallery -----------------------------------
+     HTML: <div class="message-gallery" data-gallery> with .gallery-slide
+     figures. Only .is-active is shown. Arrows wrap around.
+  */
+  function setupMessageGallery() {
+    const gallery = document.querySelector("[data-gallery]");
+    if (!gallery) {
+      return;
+    }
+
+    const slides = gallery.querySelectorAll(".gallery-slide");
+    const prev = gallery.querySelector(".gallery-nav--prev");
+    const next = gallery.querySelector(".gallery-nav--next");
+    const status = gallery.querySelector(".gallery-status");
+    if (!slides.length) {
+      return;
+    }
+
+    let index = 0;
+
+    function show(n, fromUser) {
+      index = (n + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle("is-active", i === index);
+      });
+      if (status) {
+        status.textContent = index + 1 + " / " + slides.length;
+      }
+      if (fromUser) {
+        const section = gallery.closest("section") || gallery;
+        section.scrollIntoView({
+          block: "start",
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+      }
+    }
+
+    if (prev) {
+      prev.addEventListener("click", function () {
+        show(index - 1, true);
+      });
+    }
+    if (next) {
+      next.addEventListener("click", function () {
+        show(index + 1, true);
+      });
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.target.closest("input, textarea, select, dialog")) {
+        return;
+      }
+      if (event.key === "ArrowLeft") {
+        show(index - 1, true);
+      } else if (event.key === "ArrowRight") {
+        show(index + 1, true);
+      }
+    });
+
+    show(0);
   }
 })();
